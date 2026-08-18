@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Prince Pandey — Java Backend Developer building backend systems and AI-powered applications.">
+  <title>Prince Pandey | Java Backend Developer</title>
+  <style>
+    :root{
+      --bg:#f5f0e6;
+      --ink:#111;
+      --paper:#fffdf7;
+      --accent:#ff5c35;
+      --yellow:#ffd84d;
+      --blue:#5d8cff;
+      --green:#58d68d;
+      --border:4px solid var(--ink);
+      --shadow:8px 8px 0 var(--ink);
+      --max:1180px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{
+      background:var(--bg);
+      color:var(--ink);
+      font-family:Arial,Helvetica,sans-serif;
+      line-height:1.5;
+      overflow-x:hidden;
+    }
+    a{color:inherit;text-decoration:none}
+    button,input,textarea{font:inherit}
+    .wrap{width:min(calc(100% - 32px),var(--max));margin:auto}
+    .grid-bg{
+      background-image:
+        linear-gradient(rgba(17,17,17,.08) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(17,17,17,.08) 1px,transparent 1px);
+      background-size:28px 28px;
+    }
+    header{
+      position:sticky;top:0;z-index:10;
+      background:var(--yellow);
+      border-bottom:var(--border);
+    }
+    nav{
+      min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px;
+    }
+    .logo{
+      font-weight:1000;font-size:1.35rem;border:var(--border);
+      padding:8px 12px;background:var(--paper);box-shadow:5px 5px 0 var(--ink);
+    }
+    .nav-links{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+    .nav-links a{
+      font-weight:900;padding:9px 12px;border:3px solid transparent;
+    }
+    .nav-links a:hover{background:var(--ink);color:var(--yellow)}
+    section{padding:92px 0}
+    .hero{min-height:calc(100vh - 76px);display:grid;align-items:center}
+    .hero-layout{display:grid;grid-template-columns:1.55fr .8fr;gap:38px;align-items:center}
+    .eyebrow{
+      display:inline-block;background:var(--accent);color:#fff;border:var(--border);
+      padding:8px 12px;font-weight:1000;text-transform:uppercase;
+      box-shadow:6px 6px 0 var(--ink);transform:rotate(-1deg);
+    }
+    h1{
+      font-size:clamp(4rem,10vw,8.8rem);line-height:.82;
+      letter-spacing:-.075em;margin:30px 0;
+      font-weight:1000;text-transform:uppercase;
+    }
+    .hero-copy{font-size:clamp(1.2rem,2vw,1.55rem);font-weight:800;max-width:720px}
+    .hero-actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+    .btn{
+      display:inline-block;border:var(--border);padding:14px 20px;
+      background:var(--ink);color:#fff;font-weight:1000;
+      box-shadow:7px 7px 0 var(--accent);transition:.12s;
+      cursor:pointer;
+    }
+    .btn:hover{transform:translate(4px,4px);box-shadow:3px 3px 0 var(--accent)}
+    .btn.alt{background:var(--paper);color:var(--ink);box-shadow:7px 7px 0 var(--blue)}
+    .sticker{
+      background:var(--blue);border:var(--border);padding:30px;
+      box-shadow:var(--shadow);font-weight:1000;transform:rotate(2deg);
+    }
+    .sticker .big{font-size:5rem;line-height:1}
+    .section-title{
+      display:flex;align-items:end;justify-content:space-between;gap:20px;
+      border-bottom:var(--border);padding-bottom:15px;margin-bottom:34px;
+    }
+    h2{font-size:clamp(2.5rem,6vw,5rem);line-height:.9;text-transform:uppercase;letter-spacing:-.06em}
+    .number{font-weight:1000;font-size:1.2rem}
+    .about-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:28px}
+    .card{
+      background:var(--paper);border:var(--border);box-shadow:var(--shadow);
+      padding:28px;
+    }
+    .card p{font-size:1.08rem;font-weight:650}
+    .thinking{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+    .thinking .mini{border:3px solid var(--ink);padding:18px;background:var(--green);font-weight:900}
+    .thinking .mini:nth-child(2){background:var(--yellow)}
+    .thinking .mini:nth-child(3){background:var(--blue)}
+    .thinking .mini:nth-child(4){background:var(--accent);color:#fff}
+    .skills{display:flex;flex-wrap:wrap;gap:12px}
+    .skill{border:3px solid var(--ink);padding:10px 14px;background:var(--paper);font-weight:900;box-shadow:4px 4px 0 var(--ink)}
+    .skill:nth-child(3n){background:var(--yellow)}
+    .skill:nth-child(4n){background:var(--blue)}
+    .skill:nth-child(5n){background:var(--green)}
+    .projects{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .project{border:var(--border);background:var(--paper);box-shadow:var(--shadow);padding:24px;display:flex;flex-direction:column}
+    .project:nth-child(2){background:var(--yellow)}
+    .project:nth-child(3){background:var(--blue)}
+    .project h3{font-size:1.8rem;line-height:1;margin:14px 0}
+    .project p{font-weight:650;flex:1}
+    .stack{font-size:.85rem;font-weight:1000;text-transform:uppercase;margin-top:20px;border-top:3px solid var(--ink);padding-top:12px}
+    .experience{display:grid;grid-template-columns:220px 1fr;gap:25px}
+    .date{font-weight:1000;font-size:1.15rem}
+    .timeline-item{border-left:5px solid var(--ink);padding-left:24px}
+    .timeline-item h3{font-size:2rem}
+    .timeline-item ul{margin:14px 0 0 20px;font-weight:650}
+    .education{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+    .edu h3{font-size:1.8rem}
+    .edu strong{display:block;margin:8px 0}
+    .contact-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:28px}
+    .contact-note{background:var(--accent);color:#fff}
+    form{display:grid;gap:16px}
+    label{font-weight:1000;text-transform:uppercase;font-size:.9rem}
+    input,textarea{
+      width:100%;border:var(--border);background:var(--paper);padding:14px;
+      outline:none;font-weight:700;box-shadow:5px 5px 0 var(--ink);
+    }
+    input:focus,textarea:focus{box-shadow:5px 5px 0 var(--blue)}
+    textarea{min-height:180px;resize:vertical}
+    .status{font-weight:900;min-height:24px}
+    footer{background:var(--ink);color:#fff;padding:35px 0}
+    .footer-inner{display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap}
+    .socials{display:flex;gap:15px;font-weight:900}
+    .socials a{text-decoration:underline}
+    .tag{font-size:.8rem;font-weight:1000;text-transform:uppercase}
+    @media(max-width:850px){
+      .hero-layout,.about-grid,.contact-grid,.experience,.education{grid-template-columns:1fr}
+      .projects{grid-template-columns:1fr}
+      h1{font-size:clamp(3.5rem,17vw,7rem)}
+      .sticker{max-width:420px}
+    }
+    @media(max-width:600px){
+      .wrap{width:min(calc(100% - 22px),var(--max))}
+      section{padding:65px 0}
+      nav{min-height:68px}
+      .nav-links{display:none}
+      .card,.project{padding:20px}
+      .thinking{grid-template-columns:1fr}
+      .hero{min-height:auto;padding-top:75px}
+    }
+
+    /* ===== TEMPORARY WELCOME NOTICE ===== */
+    .welcome-overlay{
+      position:fixed;
+      inset:0;
+      z-index:9999;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+      background:rgba(17,17,17,.78);
+    }
+    .welcome-box{
+      position:relative;
+      width:min(620px,100%);
+      background:var(--yellow);
+      color:var(--ink);
+      border:6px solid var(--ink);
+      box-shadow:12px 12px 0 var(--accent);
+      padding:34px;
+      transform:rotate(-1deg);
+    }
+    .welcome-box h2{
+      margin:20px 0 18px;
+      font-size:clamp(2.4rem,7vw,4.5rem);
+      line-height:.88;
+    }
+    .welcome-box p{
+      font-size:1.08rem;
+      font-weight:800;
+      margin-bottom:14px;
+    }
+    .welcome-close{
+      position:absolute;
+      top:10px;
+      right:12px;
+      border:3px solid var(--ink);
+      background:var(--paper);
+      width:42px;
+      height:42px;
+      font-size:2rem;
+      font-weight:1000;
+      line-height:1;
+      cursor:pointer;
+    }
+    .welcome-close:hover{
+      background:var(--accent);
+      color:#fff;
+    }
+    .welcome-box .btn{
+      margin-top:10px;
+    }
+    body.notice-open{
+      overflow:hidden;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TEMPORARY PORTFOLIO NOTICE -->
+  <div id="welcomeNotice" class="welcome-overlay" role="dialog" aria-modal="true" aria-labelledby="welcomeTitle">
+    <div class="welcome-box">
+      <button id="closeWelcome" class="welcome-close" aria-label="Close notice">×</button>
+      <span class="tag">TEMPORARY PORTFOLIO NOTICE</span>
+      <h2 id="welcomeTitle">HELLO! I'M PRINCE.</h2>
+      <p>
+        This is my temporary resume / portfolio. Right now, the UI is ready,
+        while the backend is still being built.
+      </p>
+      <p>
+        The complete backend functionality will appear soon.
+        Thank you for visiting!
+      </p>
+      <button id="welcomeOkay" class="btn" type="button">GOT IT →</button>
+    </div>
+  </div>
+
+
+<header>
+  <nav class="wrap">
+    <a class="logo" href="#home">PP / DEV</a>
+    <div class="nav-links">
+      <a href="#about">ABOUT</a>
+      <a href="#skills">SKILLS</a>
+      <a href="#projects">PROJECTS</a>
+      <a href="#experience">EXPERIENCE</a>
+      <a href="#contact">CONTACT</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section id="home" class="hero grid-bg">
+    <div class="wrap hero-layout">
+      <div>
+        <span class="eyebrow">JAVA BACKEND DEVELOPER</span>
+        <h1>PRINCE<br>PANDEY</h1>
+        <p class="hero-copy">
+          Building backend systems and AI-powered applications with Java,
+          Spring, REST APIs, databases, Google ADK and RAG.
+        </p>
+        <div class="hero-actions">
+          <a class="btn" href="#projects">VIEW PROJECTS →</a>
+          <a class="btn alt" href="#contact">LET'S TALK</a>
+        </div>
+      </div>
+      <div class="sticker">
+        <div class="tag">CURRENT FOCUS</div>
+        <div class="big">JAVA<br>+ AI</div>
+        <p>Backend engineering, AI applications, APIs and systems that can evolve beyond a demo.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="section-title"><h2>About</h2><span class="number">01</span></div>
+      <div class="about-grid">
+        <article class="card">
+          <p>
+            I'm Prince Pandey, a Java Backend Developer focused on building practical
+            backend systems and AI-enabled applications. My foundation is in Core Java,
+            object-oriented programming, databases, web development and backend architecture.
+          </p>
+          <br>
+          <p>
+            I learn primarily by building. I like understanding what happens behind an
+            interface — how APIs are designed, how data is modeled, how authentication works,
+            how concurrency affects applications, and how a system can remain maintainable
+            as requirements change.
+          </p>
+          <br>
+          <p>
+            I'm currently exploring the intersection of backend engineering and AI through
+            Google ADK, Gemini, Retrieval-Augmented Generation, embeddings and vector search.
+          </p>
+        </article>
+
+        <div class="thinking">
+          <div class="mini">01<br>UNDERSTAND BEFORE ABSTRACTION</div>
+          <div class="mini">02<br>BUILD A REAL USE CASE</div>
+          <div class="mini">03<br>THINK BEYOND THE DEMO</div>
+          <div class="mini">04<br>AI SHOULD SOLVE A PROBLEM</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="grid-bg">
+    <div class="wrap">
+      <div class="section-title"><h2>Skills</h2><span class="number">02</span></div>
+
+      <div class="card">
+        <h3>LANGUAGES</h3>
+        <div class="skills">
+          <span class="skill">Java</span><span class="skill">JavaScript</span><span class="skill">SQL</span>
+        </div>
+        <br>
+        <h3>BACKEND</h3>
+        <div class="skills">
+          <span class="skill">Spring Boot</span><span class="skill">Spring MVC</span>
+          <span class="skill">Spring Core</span><span class="skill">Hibernate</span>
+          <span class="skill">JDBC</span><span class="skill">Servlets</span>
+          <span class="skill">JSP</span><span class="skill">REST APIs</span>
+          <span class="skill">Node.js</span><span class="skill">Express.js</span>
+        </div>
+        <br>
+        <h3>JAVA & ENGINEERING</h3>
+        <div class="skills">
+          <span class="skill">OOP</span><span class="skill">Collections</span>
+          <span class="skill">Multithreading</span><span class="skill">Concurrency</span>
+          <span class="skill">Executors</span><span class="skill">Exception Handling</span>
+          <span class="skill">Java 8 Features</span><span class="skill">MVC</span>
+          <span class="skill">Authentication</span><span class="skill">API Design</span>
+        </div>
+        <br>
+        <h3>AI APPLICATIONS</h3>
+        <div class="skills">
+          <span class="skill">Google ADK</span><span class="skill">Gemini</span>
+          <span class="skill">RAG</span><span class="skill">Embeddings</span>
+          <span class="skill">Vector Search</span><span class="skill">Semantic Retrieval</span>
+          <span class="skill">Prompt Engineering</span><span class="skill">AI Agents</span>
+        </div>
+        <br>
+        <h3>DATABASES</h3>
+        <div class="skills">
+          <span class="skill">PostgreSQL</span><span class="skill">MySQL</span><span class="skill">MongoDB</span>
+        </div>
+        <br>
+        <h3>FRONTEND & TOOLS</h3>
+        <div class="skills">
+          <span class="skill">HTML</span><span class="skill">CSS</span><span class="skill">React</span>
+          <span class="skill">Tailwind CSS</span><span class="skill">Bootstrap</span><span class="skill">EJS</span>
+          <span class="skill">Git</span><span class="skill">GitHub</span><span class="skill">Maven</span>
+          <span class="skill">IntelliJ IDEA</span><span class="skill">VS Code</span>
+          <span class="skill">Postman</span><span class="skill">Tomcat</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="section-title"><h2>Projects</h2><span class="number">03</span></div>
+      <div class="projects">
+
+        <article class="project">
+          <span class="tag">01 / AI + BACKEND</span>
+          <h3>Enterprise Document Intelligence Platform</h3>
+          <p>
+            AI-powered document retrieval platform designed to answer questions from
+            enterprise PDF documents. The system explores document chunking, embeddings,
+            semantic retrieval, vector search and AI-assisted response generation.
+          </p>
+          <div class="stack">JAVA · GOOGLE ADK · POSTGRESQL · RAG · VECTOR SEARCH</div>
+        </article>
+
+        <article class="project">
+          <span class="tag">02 / JAVA WEB</span>
+          <h3>Online Voting System</h3>
+          <p>
+            Role-based online voting platform with separate admin and voter modules.
+            Includes election creation, candidate management, one-vote-per-user validation,
+            election timing restrictions, session authentication, CSRF protection and result visualization.
+          </p>
+          <div class="stack">JAVA 17 · SPRING MVC · JSP · JDBC · MYSQL · MAVEN · TOMCAT</div>
+        </article>
+
+        <article class="project">
+          <span class="tag">03 / AI + SECURITY</span>
+          <h3>AI Security Analyzer</h3>
+          <p>
+            AI-powered application that analyzes website security configuration including
+            HTTP security headers, HTTPS, cookies and authentication-related configuration,
+            then uses Gemini to generate actionable security recommendations.
+          </p>
+          <div class="stack">NODE.JS · EXPRESS.JS · GEMINI · MONGODB</div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="experience" class="grid-bg">
+    <div class="wrap">
+      <div class="section-title"><h2>Experience</h2><span class="number">04</span></div>
+      <div class="card experience">
+        <div class="date">OCT 2023<br>— DEC 2023</div>
+        <div class="timeline-item">
+          <span class="tag">CODING NINJAS · REMOTE</span>
+          <h3>Teaching Assistant</h3>
+          <ul>
+            <li>Mentored students in Java, Data Structures and Object-Oriented Programming.</li>
+            <li>Provided one-to-one debugging support for Java and web development assignments.</li>
+            <li>Helped students improve problem-solving and coding practices.</li>
+            <li>Assisted with algorithmic thinking, software engineering fundamentals and clean coding.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="wrap">
+      <div class="section-title"><h2>Education</h2><span class="number">05</span></div>
+      <div class="education">
+        <article class="card edu">
+          <span class="tag">2021 — 2025</span>
+          <h3>Bachelor of Computer Applications (Honours)</h3>
+          <strong>Pentium Point Technical College</strong>
+          <p>Rewa, Madhya Pradesh</p>
+        </article>
+        <article class="card edu">
+          <span class="tag">RELEVANT COURSEWORK</span>
+          <h3>Core Foundations</h3>
+          <p>
+            Data Structures · Object-Oriented Programming (Java) · Database Management Systems ·
+            Operating Systems · Computer Networks · Software Engineering
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="grid-bg">
+    <div class="wrap">
+      <div class="section-title"><h2>Contact</h2><span class="number">06</span></div>
+      <div class="contact-grid">
+        <article class="card contact-note">
+          <span class="tag">HAVE A PROJECT / OPPORTUNITY?</span>
+          <h3 style="font-size:3rem;line-height:.95;margin:20px 0">LET'S BUILD SOMETHING USEFUL.</h3>
+          <p>
+            For work, collaboration, internships, backend projects or AI application ideas,
+            send me a message.
+          </p>
+          <br>
+          <p><strong>Email:</strong> princepandey3273@gmail.com</p>
+          <p><strong>Location:</strong> Hyderabad, Telangana</p>
+        </article>
+
+        <div class="card">
+          <form id="contactForm">
+            <div>
+              <label for="senderEmail">Your Email</label>
+              <input id="senderEmail" type="email" placeholder="you@example.com" required>
+            </div>
+            <div>
+              <label for="message">Message</label>
+              <textarea id="message" placeholder="Tell me what you want to build..." required></textarea>
+            </div>
+            <button class="btn" type="submit">SEND EMAIL →</button>
+            <div id="formStatus" class="status" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap footer-inner">
+    <strong>PRINCE PANDEY © 2026</strong>
+    <div class="socials">
+      <a href="https://github.com/princepandey3273" target="_blank" rel="noopener">GitHub</a>
+      <a href="https://linkedin.com/in/pandey-prince" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:princepandey3273@gmail.com">Email</a>
+    </div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
+<script>
+  // =========================
+  // EMAILJS CONFIGURATION
+  // Replace these 3 values after creating your free EmailJS account:
+  // 1. YOUR_PUBLIC_KEY
+  // 2. YOUR_SERVICE_ID
+  // 3. YOUR_TEMPLATE_ID
+  // =========================
+  emailjs.init({
+    publicKey: "YOUR_PUBLIC_KEY"
+  });
+
+  const form = document.getElementById("contactForm");
+  const status = document.getElementById("formStatus");
+
+  form.addEventListener("submit", async function (event) {
+    event.preventDefault();
+
+    const email = document.getElementById("senderEmail").value.trim();
+    const message = document.getElementById("message").value.trim();
+    const button = form.querySelector("button");
+
+    if (!email || !message) {
+      status.textContent = "Please enter your email and message.";
+      return;
+    }
+
+    // These variable names must match the variable names in your EmailJS template.
+    const templateParams = {
+      from_email: email,
+      message: message,
+      to_email: "princepandey3273@gmail.com"
+    };
+
+    button.disabled = true;
+    button.textContent = "SENDING...";
+
+    try {
+      await emailjs.send(
+        "YOUR_SERVICE_ID",
+        "YOUR_TEMPLATE_ID",
+        templateParams
+      );
+
+      status.textContent = "Message sent successfully. Thank you!";
+      form.reset();
+    } catch (error) {
+      console.error("EmailJS error:", error);
+      status.textContent =
+        "Message could not be sent. Please try again or email me directly.";
+    } finally {
+      button.disabled = false;
+      button.textContent = "SEND EMAIL →";
+    }
+  });
+
+  // Show the notice only once per browser session.
+  const welcomeNotice = document.getElementById("welcomeNotice");
+  const closeWelcome = document.getElementById("closeWelcome");
+  const welcomeOkay = document.getElementById("welcomeOkay");
+
+  function closeWelcomeNotice() {
+    welcomeNotice.style.display = "none";
+    document.body.classList.remove("notice-open");
+    sessionStorage.setItem("portfolioNoticeSeen", "true");
+  }
+
+  if (sessionStorage.getItem("portfolioNoticeSeen") === "true") {
+    welcomeNotice.style.display = "none";
+  } else {
+    document.body.classList.add("notice-open");
+  }
+
+  closeWelcome.addEventListener("click", closeWelcomeNotice);
+  welcomeOkay.addEventListener("click", closeWelcomeNotice);
+
+  welcomeNotice.addEventListener("click", function (event) {
+    if (event.target === welcomeNotice) {
+      closeWelcomeNotice();
+    }
+  });
+
+</script>
+
+</body>
+</html>
